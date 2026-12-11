@@ -293,8 +293,8 @@
 <rect x="580" y="38" width="11" height="11" rx="2.5" fill="#0e4429"><title>2 on 2026-09-06</title></rect>
 <rect x="580" y="52" width="11" height="11" rx="2.5" fill="#0e4429"><title>1 on 2026-09-07</title></rect>
 <rect x="580" y="66" width="11" height="11" rx="2.5" fill="#161b22"><title>0 on 2026-09-08</title></rect>
-<rect x="580" y="80" width="11" height="11" rx="2.5" fill="#26a641"><title>7 on 2026-09-09</title></rect>
-<rect x="580" y="94" width="11" height="11" rx="2.5" fill="#39d353"><title>11 on 2026-09-10</title></rect>
+<rect x="580" y="80" width="11" height="11" rx="2.5" fill="#006d32"><title>5 on 2026-09-09</title></rect>
+<rect x="580" y="94" width="11" height="11" rx="2.5" fill="#39d353"><title>13 on 2026-09-10</title></rect>
 <rect x="580" y="108" width="11" height="11" rx="2.5" fill="#26a641"><title>7 on 2026-09-11</title></rect>
 <rect x="580" y="122" width="11" height="11" rx="2.5" fill="#0e4429"><title>1 on 2026-09-12</title></rect>
 <rect x="594" y="38" width="11" height="11" rx="2.5" fill="#006d32"><title>5 on 2026-09-13</title></rect>
@@ -381,12 +381,13 @@
 <rect x="748" y="94" width="11" height="11" rx="2.5" fill="#39d353"><title>10 on 2026-12-03</title></rect>
 <rect x="748" y="108" width="11" height="11" rx="2.5" fill="#006d32"><title>6 on 2026-12-04</title></rect>
 <rect x="748" y="122" width="11" height="11" rx="2.5" fill="#0e4429"><title>2 on 2026-12-05</title></rect>
-<rect x="762" y="38" width="11" height="11" rx="2.5" fill="#39d353"><title>16 on 2026-12-06</title></rect>
-<rect x="762" y="52" width="11" height="11" rx="2.5" fill="#39d353"><title>12 on 2026-12-07</title></rect>
+<rect x="762" y="38" width="11" height="11" rx="2.5" fill="#39d353"><title>15 on 2026-12-06</title></rect>
+<rect x="762" y="52" width="11" height="11" rx="2.5" fill="#39d353"><title>13 on 2026-12-07</title></rect>
 <rect x="762" y="66" width="11" height="11" rx="2.5" fill="#26a641"><title>9 on 2026-12-08</title></rect>
 <rect x="762" y="80" width="11" height="11" rx="2.5" fill="#26a641"><title>7 on 2026-12-09</title></rect>
 <rect x="762" y="94" width="11" height="11" rx="2.5" fill="#006d32"><title>5 on 2026-12-10</title></rect>
 <rect x="762" y="108" width="11" height="11" rx="2.5" fill="#39d353"><title>12 on 2026-12-11</title></rect>
+<rect x="762" y="122" width="11" height="11" rx="2.5" fill="#161b22"><title>0 on 2026-12-12</title></rect>
 <text x="34" y="157" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e">Less</text>
 <rect x="74" y="148" width="11" height="11" rx="2.5" fill="#161b22"/>
 <rect x="89" y="148" width="11" height="11" rx="2.5" fill="#0e4429"/>

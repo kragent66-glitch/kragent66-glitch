@@ -42,7 +42,7 @@ MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
 THEMES = {
     "light": {
         "bg": "#ffffff", "border": "#d0d7de", "ink": "#24292f",
-        "muted": "#57606a", "dot": "#d0d7de",
+        "muted": "#424a53", "dot": "#d0d7de",
         "levels": ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"],
     },
     "dark": {

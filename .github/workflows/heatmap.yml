@@ -1,0 +1,50 @@
+name: Contribution heatmap
+
+# Renders the contribution calendar as a flat SVG inside this repo.
+#
+# Two reasons it is generated here rather than embedded from a service:
+#  1. Card services rot. On 2026-12-11 both github-readme-activity-graph and
+#     github-profile-trophy answered 402 "DEPLOYMENT_DISABLED", and rate-limit
+#     breakage on these public instances is a known recurring problem.
+#  2. The metrics isocalendar plugin draws a 3D isometric calendar: no month or
+#     weekday labels, no legend, ~11px grey stats, and it is downsampled to fit
+#     the README column. scripts/heatmap.py draws the flat GitHub-style heatmap
+#     at 788px so it renders 1:1 with 11-14px text.
+
+on:
+  schedule:
+    - cron: "30 2 * * *" # 08:00 IST
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  heatmap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Render heatmap
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_LOGIN: kragent66-glitch
+        run: python3 scripts/heatmap.py contributions.svg
+
+      - name: Commit if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- contributions.svg; then
+            echo "heatmap unchanged, nothing to commit"
+            exit 0
+          fi
+          git add contributions.svg
+          git commit -m "chore: refresh contribution heatmap"
+          git push

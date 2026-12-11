@@ -1,0 +1,59 @@
+name: Profile cards
+
+# Draws the stats card and contribution heatmap as SVGs inside this repo.
+#
+# Why generated here rather than embedded from a service:
+#  1. Card services rot. On 2026-12-11 both github-readme-activity-graph and
+#     github-profile-trophy answered 402 "DEPLOYMENT_DISABLED" on their public
+#     instances, and rate-limit breakage on those free hosts is recurring.
+#  2. metrics' isocalendar plugin draws a 3D isometric calendar with no month or
+#     weekday labels, no legend, ~11px grey stats, downsampled to 86%.
+#
+# Dark mode: GitHub deprecated the #gh-dark-mode-only URL fragments, so both
+# palettes are rendered and the README selects one with
+# <picture><source media="(prefers-color-scheme: dark)">.
+
+on:
+  schedule:
+    - cron: "30 2 * * *" # 08:00 IST
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+# Two runs landing together both commit and the second push is rejected.
+concurrency:
+  group: profile-cards
+  cancel-in-progress: false
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Render cards
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_LOGIN: kragent66-glitch
+        run: python3 scripts/cards.py
+
+      - name: Commit if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add contributions.svg contributions-dark.svg stats.svg stats-dark.svg
+          if git diff --cached --quiet; then
+            echo "cards unchanged, nothing to commit"
+            exit 0
+          fi
+          git commit -m "chore: refresh profile cards"
+          # a push may have landed while this job was rendering
+          git pull --rebase --autostash origin main
+          git push
